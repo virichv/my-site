@@ -1,0 +1,143 @@
+/* Макет — 1440px. 1rem = 16px на ширині 1440 і пропорційно зменшується на вужчих екранах */
+:root{--blue:#1d5387;--light:#add7ff;--glass:rgba(173,215,255,.2)}
+*{margin:0;padding:0;box-sizing:border-box}
+html{font-size:min(1.1111vw,16px);scroll-behavior:smooth}
+body{font-family:'Istok Web',sans-serif;color:#000;background:#fff}
+img{display:block;max-width:100%;height:auto}
+button,input,textarea{font:inherit}
+h1,h2,h3,.btn{font-family:'Jost',sans-serif}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.page{max-width:90rem;margin:0 auto;overflow:hidden}
+
+/* кнопки */
+.btn{display:inline-flex;align-items:center;justify-content:center;height:5rem;border:0;border-radius:2.2rem;background:var(--blue);color:#fff;font-size:2.1rem;font-weight:500;text-decoration:none;cursor:pointer;transition:filter .2s}
+.btn:hover{filter:brightness(1.15)}
+
+/* декор (лупи, конверти) */
+.decor{position:absolute;inset:0;pointer-events:none}
+.lp{position:absolute;transform-origin:0 0;max-width:none}
+.title{position:relative;z-index:1;font-size:2.5rem;font-weight:500;line-height:1;text-align:center}
+
+/* 1. HERO */
+.hero{position:relative;height:64.06rem;border-radius:0 0 2.2rem 2.2rem;overflow:hidden;isolation:isolate;color:#fff}
+.hero::before{content:"";position:absolute;inset:-.5rem;z-index:-1;background:url("images/intro.png") 0 0/cover no-repeat;filter:blur(.19rem)}
+.nav{position:relative;display:flex;justify-content:space-between;align-items:flex-start;height:6rem;padding:1.625rem 7.94rem 0;border-radius:0 0 2.2rem 2.2rem;background:var(--glass)}
+.nav-side{display:flex;gap:3.06rem}
+.pill{display:flex;align-items:center;justify-content:center;width:5.44rem;height:2.75rem;border:0;border-radius:2rem;background:var(--light);cursor:pointer}
+.nav-side .pill:first-child img{width:1.9rem}
+.nav-side .pill:last-child img{width:1.6rem}
+.pill-loc{justify-content:space-between;width:13.9rem;padding:0 .65rem 0 .9rem;color:var(--blue);font-size:1.25rem}
+.pill-loc img{width:1.25rem}
+.logo{position:absolute;left:50%;top:1rem;transform:translateX(-50%)}
+.logo img{height:3.1rem;width:auto}
+.hero-card{position:absolute;left:7.94rem;top:10.7rem;width:49.8rem;height:24.4rem;padding:4.15rem 1.25rem 0;border-radius:2.2rem;background:var(--glass)}
+.hero-card h1{font-size:4.25rem;font-weight:600;line-height:1;letter-spacing:.06rem;padding-left:.4rem}
+.hero-card h1 span{color:var(--blue)}
+.hero-card p{margin:3.4rem 0 3.8rem .2rem;font-size:2.25rem;line-height:1.2;letter-spacing:.02em;color:var(--blue)}
+.btns{display:flex;gap:5.5rem}
+.btn-ghost{width:16.4rem;background:var(--glass)}
+.btn-main{width:18.9rem}
+
+/* 2. ПОШУК ТУРІВ */
+.search{position:relative;height:63.94rem;padding-top:3.5rem}
+.search-card{position:relative;z-index:1;width:49.75rem;height:33.2rem;margin:5.2rem auto 0;padding:4.7rem 1.8rem 0;border-radius:2.2rem;background:url("images/search%20(2).png") center/cover no-repeat}
+.corner{position:absolute;left:1.5rem;top:1rem;width:1.625rem}
+.grid{display:grid;grid-template-columns:repeat(2,21.25rem);gap:4.2rem 3.6rem}
+.field{position:relative;display:block;height:3.94rem}
+.field input{width:100%;height:100%;padding:0 4.4rem 0 1.9rem;border:0;border-radius:2rem;background:var(--glass);color:#000;font-size:1.25rem;outline-offset:2px}
+.field input::placeholder{color:#000;opacity:1}
+.field img{position:absolute;right:1.9rem;top:50%;width:1.44rem;transform:translateY(-50%);pointer-events:none}
+.btn-find{position:absolute;left:50%;bottom:4.06rem;width:25.1rem;height:4.4rem;transform:translateX(-50%)}
+.line{position:relative;z-index:1;width:30.4rem;height:.75rem;margin:2.7rem auto 0;border-radius:.4rem;background:var(--light)}
+.btn-ready{position:relative;z-index:1;display:flex;width:25.1rem;height:4.4rem;margin:2.7rem auto 0}
+.btn-ready img{position:absolute;left:1.44rem;top:50%;width:2.1rem;transform:translateY(-50%)}
+
+/* 3. ЧОМУ НАС ОБИРАЮТЬ */
+.why{position:relative;height:50.63rem;padding-top:2.4rem;border-radius:2.2rem;overflow:hidden;isolation:isolate;color:#fff;text-align:center}
+.why::before{content:"";position:absolute;inset:-.5rem;z-index:-1;background:url("images/info.png") center/cover no-repeat;filter:blur(.125rem)}
+.why-title{font-size:2.5rem;font-weight:500;line-height:1}
+.handshake{width:7.06rem;margin:.45rem auto 0}
+.feats{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem;margin-top:4.3rem;padding:0 1.8rem}
+.feat{display:flex;flex-direction:column;height:28.3rem;padding:1.6rem 1.3rem 0;border-radius:2.2rem;background:var(--glass)}
+.feat-ic{display:flex;align-items:flex-end;justify-content:center;height:9.5rem}
+.feat:nth-child(1) img{width:8.4rem}
+.feat:nth-child(2) img{width:9.5rem}
+.feat:nth-child(n+3) img{width:7.9rem}
+.feat h3{margin-top:2.5rem;font-size:2rem;font-weight:400;line-height:1.5;letter-spacing:.02em}
+.feat p{margin-top:1.4rem;font-size:1.5rem;line-height:1.5;letter-spacing:.03em;text-align:left}
+
+/* 4. ЗВОРОТНІЙ ЗВ'ЯЗОК */
+.feedback{position:relative;height:60.88rem}
+.fb-col{position:absolute;left:8.47%;top:3.7rem;width:40.83%}
+.fb-card{height:39.6rem;margin-top:2.7rem;padding:3rem 2.06rem 0;border-radius:2.2rem;background:url("images/connection.png") center/cover no-repeat;color:#fff}
+.fb-card label{display:block;margin-bottom:1.8rem;padding-left:1.5rem;font-size:1.4rem;line-height:1.3;letter-spacing:.02em}
+.fb-card input,.fb-card textarea{display:block;width:32.1rem;max-width:calc(100% + 1.5rem);margin:.45rem 0 0 -1.5rem;border:0;background:var(--glass);color:#fff;font-size:1.25rem;outline-offset:2px}
+.fb-card input{height:3.3rem;padding:0 1.5rem;border-radius:2rem}
+.fb-card textarea{height:12.7rem;padding:1rem 1.5rem;border-radius:2.2rem;resize:none}
+.fb-card label:nth-of-type(3){margin-bottom:1.7rem}
+.btn-send{display:flex;width:18.2rem;height:3.3rem;margin:0 auto;border-radius:2rem;font-size:1.6rem}
+
+/* 5. ПРО НАС */
+.about{min-height:51.9rem;margin:0 2.06rem 2.06rem 1.88rem;padding:4.5rem 7.35rem;border-radius:2.2rem;background:url("images/about.png") center/cover no-repeat;color:#fff}
+.about p{max-width:62.5rem;font-size:1.9rem;line-height:1.55;letter-spacing:.03em}
+.brand{font-family:'Jura',sans-serif;font-weight:700;letter-spacing:0;color:var(--blue)}
+.brand span{font-weight:400}
+
+/* 6. ФУТЕР */
+.footer{display:flex;justify-content:space-between;align-items:flex-start;height:26.6rem;padding:2.25rem 1.88rem 0 7.94rem;background:var(--blue)}
+.f-left{align-self:stretch;display:flex;flex-direction:column;justify-content:space-between;padding-bottom:2.6rem}
+.f-logo{display:flex;align-items:center;justify-content:center;width:18.4rem;height:6rem;border-radius:2.2rem;background:#fff}
+.f-logo img{height:3.1rem;width:auto}
+.copy{color:#fff;font-size:1.3rem;letter-spacing:.04em}
+.f-card{display:grid;grid-template-columns:27.2rem 1fr;width:58.3rem;height:22.4rem;padding:1.6rem 2.4rem 0;border-radius:2.2rem;background:#fff}
+.f-col{display:flex;flex-direction:column;gap:1.56rem}
+.contact{display:flex;align-items:flex-start;gap:2.36rem;height:3.75rem}
+.f-col:last-child .contact{gap:1.55rem}
+.contact img{flex:none;width:3.75rem}
+.contact p{font-size:1.5rem;line-height:1.4;white-space:nowrap}
+
+/* МОБІЛЬНА ВЕРСІЯ */
+@media (max-width:760px){
+  html{font-size:clamp(10px,3.1vw,14px)}
+  .hero{height:auto;padding-bottom:2rem}
+  .nav{height:5.4rem;padding:1.2rem 1rem 0}
+  .nav-side{gap:.6rem}
+  .pill{width:4.2rem}
+  .pill-loc{width:auto;gap:.8rem;padding:0 1rem}
+  .logo{top:1.1rem}
+  .logo img{height:2.6rem}
+  .hero-card{position:static;width:auto;height:auto;margin:5rem 1rem 0;padding:2.4rem 1.6rem}
+  .hero-card h1{font-size:3.2rem;line-height:1.15}
+  .hero-card p{margin:1.2rem 0 2rem;font-size:1.8rem}
+  .btns{flex-direction:column;gap:1rem}
+  .btn-ghost,.btn-main{width:100%;height:4.2rem;font-size:1.7rem}
+  .decor{display:none}
+  .title,.why-title{font-size:2rem}
+  .search{height:auto;padding-bottom:3rem}
+  .search-card{width:auto;height:auto;margin:3rem 1rem 0;padding:4rem 1.6rem 6.4rem}
+  .grid{grid-template-columns:1fr;gap:1.2rem}
+  .field{height:3.8rem}
+  .btn-find{width:16rem;height:3.6rem;bottom:1.4rem;font-size:1.7rem}
+  .line{width:60%}
+  .btn-ready{width:19rem;height:3.8rem;font-size:1.7rem}
+  .why{height:auto;padding-bottom:2rem;border-radius:1.6rem}
+  .feats{grid-template-columns:1fr 1fr;margin-top:2rem;padding:0 1rem}
+  .feat{height:auto;padding-bottom:1.6rem}
+  .feat-ic{height:6rem}
+  .feat:nth-child(n) img{width:auto;height:5rem}
+  .feat h3{margin-top:1.4rem;font-size:1.5rem}
+  .feat p{margin-top:1rem;font-size:1.2rem}
+  .feedback{height:auto;padding:3rem 1rem}
+  .fb-col{position:static;width:auto}
+  .fb-card{height:auto;padding:2.4rem 1.4rem 2rem}
+  .fb-card label{padding-left:0}
+  .fb-card input,.fb-card textarea{width:100%;max-width:100%;margin-left:0}
+  .about{min-height:0;margin:0 1rem 1.5rem;padding:3rem 1.6rem}
+  .about p{font-size:1.5rem}
+  .footer{flex-direction:column;gap:2rem;height:auto;padding:2rem 1rem}
+  .f-left{align-self:flex-start;gap:1.6rem;padding-bottom:0}
+  .f-card{grid-template-columns:1fr;gap:1.6rem;width:100%;height:auto;padding:1.6rem 1.4rem}
+  .contact{height:auto;min-height:3.2rem;gap:1.2rem}
+  .contact img{width:3.2rem}
+  .contact p{font-size:1.3rem}
+}
